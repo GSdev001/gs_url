@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+</head>
+<body>
+    <p>アプリストアへ移動しています...</p>
+
+    <script>
+        const ANDROID_STORE = "https://play.google.com/store/apps/details?id=com.goldensunny.sc06";
+        const IOS_STORE     = "https://apps.apple.com/us/app/マロンと休日2-マージパズルでネコ育成/id6759894704";
+
+        const ua = navigator.userAgent.toLowerCase();
+        const isAndroid = ua.indexOf('android') > -1;
+
+        if (isAndroid) {
+            // Androidの場合 -> Google Playへ
+            window.location.replace(ANDROID_STORE);
+        } else {
+            // Android以外（iOS, PC等） -> App Storeへ
+            // ※よりリッチにするならPC向けの分岐も検討してみてください！
+            window.location.replace(IOS_STORE);
+        }
+    </script>
+</body>
+</html>
